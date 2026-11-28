@@ -79,7 +79,7 @@ let sb=null,roomId=null,inviteCodeCurrent=null,polling=null,queueTimer=null,last
 const $=id=>document.getElementById(id);
 function subjectLabel(subject){return subject==="religion"?"التحدي الديني":subject==="arabic"?"اللغة العربية":subject==="history"?"التاريخ":"اللغة الإنجليزية";}
 function challengeSettings(){const category=$("categorySelect").value,difficulty=$("difficultySelect").value;return {category,difficulty,subject:category==="religion"?"religion":$("subjectSelect").value,question_count:category==="religion"?5:Number($("questionCount").value)};}
-function updateChallengeSettings(){const religion=$("categorySelect").value==="religion";$("subjectWrap").classList.toggle("hidden",religion);$("questionCountWrap").hidden=religion;$("religionCountNote").hidden=!religion;}
+function updateChallengeSettings(){const religion=$("categorySelect").value==="religion";$("subjectWrap").classList.toggle("hidden",religion);$("questionCountWrap").classList.toggle("hidden",religion);$("religionCountNote").classList.toggle("hidden",!religion);}
 $("categorySelect").addEventListener("change",updateChallengeSettings);updateChallengeSettings();
 function note(id,msg,error=false){$(id).textContent=msg;$(id).className="note"+(error?" error":"");}
 async function api(action,extra={}){const {data:{session}}=await sb.auth.getSession();if(!session?.access_token)throw new Error("سجّل الدخول من صفحة حسابي الأول.");const res=await fetch(EDGE,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+session.access_token},body:JSON.stringify({action,...extra})});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||"حصلت مشكلة، جرّب تاني.");return data;}
