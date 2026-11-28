@@ -55,7 +55,8 @@ footer{text-align:center;color:#aeb2c0;margin:22px 0;font-size:14px}
  <label class="question-count">نوع التحدي<select id="categorySelect" class="select"><option value="study">تحدي مذاكرة</option><option value="religion">تحدي ديني</option></select></label>
  <label class="question-count">مستوى الصعوبة<select id="difficultySelect" class="select"><option value="easy">سهل</option><option value="medium" selected>متوسط</option><option value="hard">صعب</option></select></label>
  <label class="question-count" id="subjectWrap">المادة<select id="subjectSelect" class="select"><option value="arabic">اللغة العربية</option><option value="english">اللغة الإنجليزية</option><option value="history">التاريخ</option></select></label>
- <div class="question-count fixed-count"><span>عدد الأسئلة</span><strong>5 أسئلة ثابتة</strong></div>
+ <label class="question-count" id="questionCountWrap">عدد الأسئلة<select id="questionCount" class="select"><option value="5" selected>5 أسئلة</option><option value="10">10 أسئلة</option></select></label>
+ <div class="question-count fixed-count" id="religionCountNote" hidden><span>عدد الأسئلة</span><strong>5 أسئلة ثابتة</strong></div>
 </div>
 </section>
 <div id="setup" class="grid">
@@ -77,8 +78,8 @@ const SUPABASE_URL="https://dheazidcgmvjauchesey.supabase.co",KEY="sb_publishabl
 let sb=null,roomId=null,inviteCodeCurrent=null,polling=null,queueTimer=null,lastIndex=-1,lastStatus="",soloQuestions=[],soloIndex=0,soloScore=0,soloAnswers=[],soloSessionId=null;
 const $=id=>document.getElementById(id);
 function subjectLabel(subject){return subject==="religion"?"التحدي الديني":subject==="arabic"?"اللغة العربية":subject==="history"?"التاريخ":"اللغة الإنجليزية";}
-function challengeSettings(){const category=$("categorySelect").value,difficulty=$("difficultySelect").value;return {category,difficulty,subject:category==="religion"?"religion":$("subjectSelect").value};}
-function updateChallengeSettings(){$("subjectWrap").classList.toggle("hidden",$("categorySelect").value==="religion");}
+function challengeSettings(){const category=$("categorySelect").value,difficulty=$("difficultySelect").value;return {category,difficulty,subject:category==="religion"?"religion":$("subjectSelect").value,question_count:category==="religion"?5:Number($("questionCount").value)};}
+function updateChallengeSettings(){const religion=$("categorySelect").value==="religion";$("subjectWrap").classList.toggle("hidden",religion);$("questionCountWrap").hidden=religion;$("religionCountNote").hidden=!religion;}
 $("categorySelect").addEventListener("change",updateChallengeSettings);updateChallengeSettings();
 function note(id,msg,error=false){$(id).textContent=msg;$(id).className="note"+(error?" error":"");}
 async function api(action,extra={}){const {data:{session}}=await sb.auth.getSession();if(!session?.access_token)throw new Error("سجّل الدخول من صفحة حسابي الأول.");const res=await fetch(EDGE,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+session.access_token},body:JSON.stringify({action,...extra})});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||"حصلت مشكلة، جرّب تاني.");return data;}
@@ -125,7 +126,7 @@ function renderResult(d){
 async function startSolo(){
  const btn=$("soloBtn");btn.disabled=true;btn.textContent="بنجهز الاختبار…";
  try{
-  const d=await api("solo_start",{question_count:5,...challengeSettings()});
+  const d=await api("solo_start",challengeSettings());
   soloQuestions=d.questions||[];soloSessionId=d.session_id;soloIndex=0;soloScore=0;soloAnswers=[];
   if(!soloQuestions.length)throw new Error("مفيش أسئلة متاحة حاليًا.");
   showGame();renderSoloQuestion();
@@ -173,14 +174,14 @@ async function startQuick(){
  const btn=$("quickBtn");btn.disabled=true;note("quickMsg","بندور على منافس…");$("cancelQueue").classList.remove("hidden");
  try{
   const settings=challengeSettings();
-  const search=async()=>{const d=await api("match",{question_count:5,...settings});if(d.matched){note("quickMsg","لقينا منافس! المواجهة هتبدأ دلوقتي.");$("cancelQueue").classList.add("hidden");beginRoom(d.room_id);return true;}note("quickMsg","لسه بندور على لاعب مناسب… خليك فاتح الصفحة.");return false;};
+  const search=async()=>{const d=await api("match",settings);if(d.matched){note("quickMsg","لقينا منافس! المواجهة هتبدأ دلوقتي.");$("cancelQueue").classList.add("hidden");beginRoom(d.room_id);return true;}note("quickMsg","لسه بندور على لاعب مناسب… خليك فاتح الصفحة.");return false;};
   if(await search())return;
   queueTimer=setInterval(async()=>{try{if(await search()){clearInterval(queueTimer);queueTimer=null;}}catch(e){note("quickMsg",e.message,true);}},2500);
  }catch(e){btn.disabled=false;$("cancelQueue").classList.add("hidden");note("quickMsg",e.message,true);}
 }
 async function cancelQueue(){try{await api("cancel_queue");}catch{}stopTimers();$("quickBtn").disabled=false;$("cancelQueue").classList.add("hidden");note("quickMsg","تم إلغاء البحث.");}
 $("soloBtn").addEventListener("click",startSolo);$("quickBtn").addEventListener("click",startQuick);$("cancelQueue").addEventListener("click",cancelQueue);
-$("createBtn").addEventListener("click",async()=>{const b=$("createBtn");b.disabled=true;note("createdCode","بنجهز المواجهة…");try{const d=await api("create",{question_count:5,...challengeSettings()});roomId=d.room_id;inviteCodeCurrent=d.invite_code;const box=$("createdCode");box.textContent="كود صاحبك: "+d.invite_code+" — اضغط لنسخه";box.style.cursor="pointer";box.onclick=()=>navigator.clipboard?.writeText(d.invite_code);beginRoom(d.room_id);}catch(e){note("createdCode",e.message,true);}finally{b.disabled=false;}});
+$("createBtn").addEventListener("click",async()=>{const b=$("createBtn");b.disabled=true;note("createdCode","بنجهز المواجهة…");try{const d=await api("create",challengeSettings());roomId=d.room_id;inviteCodeCurrent=d.invite_code;const box=$("createdCode");box.textContent="كود صاحبك: "+d.invite_code+" — اضغط لنسخه";box.style.cursor="pointer";box.onclick=()=>navigator.clipboard?.writeText(d.invite_code);beginRoom(d.room_id);}catch(e){note("createdCode",e.message,true);}finally{b.disabled=false;}});
 $("joinBtn").addEventListener("click",async()=>{const b=$("joinBtn");b.disabled=true;note("friendMsg","بنتحقق من الكود…");try{const d=await api("join",{invite_code:$("inviteCode").value});inviteCodeCurrent=null;note("friendMsg","دخلت المواجهة! بالتوفيق.");beginRoom(d.room_id);}catch(e){note("friendMsg",e.message,true);}finally{b.disabled=false;}});
 async function boot(){
  if(!window.supabase?.createClient)throw new Error("تعذر تحميل خدمة تسجيل الدخول.");
