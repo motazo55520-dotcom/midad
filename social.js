@@ -335,12 +335,10 @@ async function init() {
     finally { button.disabled = false; }
   });
   $("refreshFeed").addEventListener("click", loadFeed);
-  $("refreshWeekly").addEventListener("click", loadWeekly);
-  await Promise.all([loadRooms(), loadWeekly(), loadFeed()]);
+  await Promise.all([loadRooms(), loadFeed()]);
   setInterval(() => {
     if (!activeRoomId) loadRooms();
     loadFeed();
-    loadWeekly();
   }, 60000);
 }
 window.addEventListener("midad-community-ready", init);
