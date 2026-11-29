@@ -315,7 +315,7 @@ body:has(#pmStrictOverlay.active){overflow:hidden}
       <a href="midad-ai.html" aria-label="افتح مساعد مِداد الذكي">✦ مِداد AI</a>
       <a href="ai.html" aria-label="افتح مساحة مراجعة مِداد">✎ مساحة المراجعة</a>
       <a href="community.html" aria-label="افتح مجتمع مِداد والمواجهات">⚔️ العب وتحدّى</a>
-      <a href="subscriptions.html" aria-label="عرض باقات واشتراكات مِداد">✦ الباقات والاشتراكات</a>
+      <a href="support.html" aria-label="دعم موقع مِداد">♡ ادعم مِداد</a>
       <a href="account.html" aria-label="حسابي ومزامنة بيانات مِداد">◉ حسابي</a>
     </nav>
     <span id="midadSyncStatus" aria-live="polite" style="font-size:14px;color:var(--muted);max-width:190px"></span>
@@ -1133,7 +1133,7 @@ async function pmLoadQuranLists(){
   if(!rr.ok||!ss.ok)throw new Error('تعذر تحميل بيانات القرآن');
   const rd=await rr.json(),sd=await ss.json();pmReciters=(rd.reciters||[]).filter(x=>x.moshaf?.some(m=>m.server));
   pmSurahs=sd.suwar||sd.surahs||[];
-  const preferred=['مشاري العفاسي','ماهر المعيقلي','عبدالرحمن السديس','عبدالباسط عبدالصمد','محمود خليل الحصري','سعد الغامدي','محمد صديق المنشاوي'];
+  const preferred=['مشاري العفاسي','ياسر الدوسري','ماهر المعيقلي','عبدالرحمن السديس','عبدالباسط عبدالصمد','محمود خليل الحصري','سعد الغامدي','محمد صديق المنشاوي'];
   pmReciters.sort((a,b)=>{const ai=preferred.findIndex(n=>a.name?.includes(n)),bi=preferred.findIndex(n=>b.name?.includes(n));return (ai<0?99:ai)-(bi<0?99:bi)});
   pmReciter.replaceChildren();pmReciters.forEach((r,i)=>{const o=document.createElement('option');o.value=String(r.id);o.textContent=r.name;pmReciter.appendChild(o)});
   pmSurah.replaceChildren();pmSurahs.forEach((q,i)=>{const o=document.createElement('option');o.value=String(q.id||i+1);o.textContent=q.name||q.name_ar||('سورة '+(i+1));pmSurah.appendChild(o)});
@@ -1213,8 +1213,8 @@ pmQuranControls.hidden=pmSoundType.value!=='quran';pmLoadQuranLists();
  const audio=$('#listenAudio'),reciterSelect=$('#listenReciter'),grid=$('#listenSurahGrid'),playBtn=$('#listenPlay'),search=$('#listenSearch'),status=$('#listenStatus'),seek=$('#listenSeek');
  const reciterCards=$('#listenReciterCards');
  if(!audio||!grid)return;
- const preferred=['مشاري العفاسي','ماهر المعيقلي','عبدالرحمن السديس','عبد الباسط عبدالصمد','محمود خليل الحصري','سعد الغامدي','محمد صديق المنشاوي'];
- const aliases=[['مشاري','العفاسي'],['ماهر','المعيقلي'],['السديس'],['عبدالباسط','عبد الباسط'],['الحصري'],['سعد الغامدي','الغامدي'],['محمد صديق المنشاوي','محمد صديق المنشاوى','المنشاوي','المنشاوى']];
+ const preferred=['مشاري العفاسي','ياسر الدوسري','ماهر المعيقلي','عبدالرحمن السديس','عبد الباسط عبدالصمد','محمود خليل الحصري','سعد الغامدي','محمد صديق المنشاوي'];
+ const aliases=[['مشاري','العفاسي'],['ياسر الدوسري','ياسر','الدوسري'],['ماهر','المعيقلي'],['السديس'],['عبدالباسط','عبد الباسط'],['الحصري'],['سعد الغامدي','الغامدي'],['محمد صديق المنشاوي','محمد صديق المنشاوى','المنشاوي','المنشاوى']];
  let reciters=[],surahs=[],availableSurahs=[],current=0,activeReciter=null,activeMoshaf=null,dragging=false;
  const saved=load('quran-listener',{reciter:'',surah:1,volume:75});
  const say=t=>status.textContent=t;
