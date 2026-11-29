@@ -18,11 +18,6 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .audio-actions button.secondary{background:#e8dcc6;color:#533b28;border:1px solid #c9b894}
 #audioPlayer{width:100%;margin-top:12px;accent-color:#8d2b21}
 .recite{border-top:1px solid #cbb994;margin-top:15px;padding-top:14px}
-.recite-grid{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
-.recite-result{background:#fffaf0;border:1px solid #d6c5a4;border-radius:12px;padding:12px;margin-top:10px;min-height:55px;white-space:pre-wrap;line-height:1.8;overflow-wrap:anywhere}
-.recite-note{font-size:14px;color:#75664e}
-.token-list{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.token{background:#f0e4ce;border:1px solid #d3c09a;border-radius:9px;padding:4px 8px;font-size:14px}
 .mushaf-cta{display:flex;align-items:center;justify-content:center;gap:15px;width:100%;padding:17px 20px;margin:18px 0 5px;border-radius:18px;background:linear-gradient(120deg,#a33a2b,#702019);color:#fff6e6;text-decoration:none;box-shadow:0 6px 0 #572017,0 12px 22px #4b2b1e25;font:700 23px 'Aref Ruqaa';transition:transform .18s ease,box-shadow .18s ease}
 .mushaf-cta .book-ico{font-size:36px}
 .mushaf-cta:active{transform:translateY(4px);box-shadow:0 2px 0 #572017}
@@ -39,15 +34,6 @@ button:disabled{opacity:.45;cursor:not-allowed}
  </div>
  <div class="audio-actions"><button id="playSurah">▶ استمع للسورة</button><button id="pauseSurah" class="secondary">Ⅱ إيقاف مؤقت</button><button id="stopSurah" class="secondary">■ إيقاف</button></div>
  <audio id="audioPlayer" controls preload="none"></audio><p class="sub" id="audioStatus">اختر القارئ والسورة ثم اضغط استمع</p><p class="recite-note">النص والتلاوات عبر <a href="https://alquran.cloud/" target="_blank" rel="noopener">AlQuran Cloud</a>، والتلاوات تُبث للاستماع فقط وفق شروط المصدر.</p>
- <div class="recite">
-  <h2>🎙️ مساعد التلاوة</h2><p class="sub">استمع إلى قراءتك وحلّل الأصوات التي التقطها النموذج</p>
-  <label>مفتاح QuranLab للويب <input id="quranLabKey" type="password" autocomplete="off" placeholder="الصق مفتاح الويب الخاص بك هنا"></label>
-  <div class="audio-actions" style="margin-top:9px"><button id="saveQuranLabKey" class="secondary">حفظ المفتاح على هذا الجهاز</button><button id="reciteStart">🎙️ ابدأ التلاوة</button></div>
-  <p class="recite-note">للحصول على مفتاح مجاني افتح <a href="https://sdk.quranlab.ai/" target="_blank" rel="noopener">بوابة Quran Lab</a> وأنشئ Web Key يسمح بالنطاق midaad.space. المفتاح يُحفظ في متصفحك فقط.</p>
-  <div id="reciteResult" class="recite-result" aria-live="polite">لم تبدأ جلسة التلاوة بعد.</div>
-  <div id="reciteTokens" class="token-list"></div>
-  <p class="recite-note">التحليل الصوتي يعرض الأصوات التي التقطها النموذج وثقته. لا يُصدر وحده حكمًا نهائيًا على صحة الآية أو التجويد، ولا يغني عن شيخ متقن.</p>
- </div>
 </section>\n<section class="panel"><h2>خطة ختم القرآن الكريم</h2><p class="sub">اختار المدة، ومِداد يحسب لك عدد الصفحات اليومي من أصل ٦٠٤ صفحة</p><div class="plan-grid"><button class="plan" data-days="7">٧ أيام</button><button class="plan" data-days="15">١٥ يومًا</button><button class="plan active" data-days="30">٣٠ يومًا</button><button class="plan" data-days="60">٦٠ يومًا</button></div><div class="stats"><div class="stat"><b id="daily">٢٠</b>صفحة يوميًا</div><div class="stat"><b id="finished">٠</b>صفحة مكتملة</div><div class="stat"><b id="left">٦٠٤</b>صفحة متبقية</div></div><div class="bar"><i id="progress"></i></div><p class="sub" id="summary">ابدأ أول صفحة في رحلتك</p><p class="sub" id="today"></p></section>
 <section class="panel"><h2>أوسمة رحلتك مع القرآن</h2><div class="badges" id="badges"></div><p class="sub">تُفتح الأوسمة تلقائيًا كلما أتممت صفحات جديدة، حتى تصل إلى وسام ختم القرآن الكريم.</p></section><p class="status" id="status">المصحف يُحمّل من مكتبة القرآن الكريم.</p></main>
 <script>
@@ -59,7 +45,7 @@ function msg(t){$('status').textContent=t}
 async function data(url){const r=await fetch(url);if(!r.ok)throw Error('تعذر الاتصال بالمصحف');const j=await r.json();if(j.code!==200)throw Error('تعذر تحميل البيانات');return j.data}
 
 const RECITER_BASE='https://cdn.islamic.network/quran/audio-surah/128/';
-let currentSurah=1,audioReady=false,quranLabClient=null,quranLabModel=null;
+let currentSurah=1;
 function initAudio(){
  const sel=$('audioSurah');
  function play(){const edition=$('audioReciter').value,surah=+$('audioSurah').value;const bitrate=({ 'ar.sudais':192,'ar.abdulbasit':192 })[edition]||128;const url='https://cdn.islamic.network/quran/audio-surah/'+bitrate+'/'+edition+'/'+surah+'.mp3';const a=$('audioPlayer');if(a.dataset.src!==url){a.src=url;a.dataset.src=url}a.play().then(()=>{$('audioStatus').textContent='يُتلى الآن: '+$('audioSurah').selectedOptions[0].text+' · '+$('audioReciter').selectedOptions[0].text}).catch(()=>{$('audioStatus').textContent='تعذر التشغيل؛ اضغط تشغيل من مشغل الصوت أو تحقق من الاتصال.'})}
@@ -69,30 +55,8 @@ function initAudio(){
  $('audioPlayer').addEventListener('ended',()=>{$('audioStatus').textContent='انتهت السورة، بارك الله فيك'});
  $('audioSurah').value=String(currentSurah);
 }
-function loadQuranLabScript(){return new Promise((resolve,reject)=>{if(window.QuranLab?.TajweedClient)return resolve();const s=document.createElement('script');s.src='https://web.quranlab.ai/4/loader.js';s.crossOrigin='anonymous';s.onload=resolve;s.onerror=()=>{const f=document.createElement('script');f.src='https://web2.quranlab.ai/4/loader.js';f.crossOrigin='anonymous';f.onload=resolve;f.onerror=()=>reject(Error('تعذر تحميل محرك تحليل التلاوة'));document.head.append(f)};document.head.append(s)})}
-async function getQuranLabModel(){
- const key=$('quranLabKey').value.trim()||localStorage.getItem('midad-quranlab-web-key');
- if(!key)throw Error('أدخل مفتاح الويب من QuranLab أولًا');
- if(!quranLabModel){$('reciteResult').textContent='جاري تحميل محرك التلاوة لأول مرة… قد يستغرق ذلك بعض الوقت.';await loadQuranLabScript();quranLabClient=await window.QuranLab.TajweedClient.create({key});quranLabModel=await quranLabClient.model()}
- return quranLabModel;
-}
-async function startRecitation(){
- const btn=$('reciteStart');btn.disabled=true;btn.textContent='جاري التجهيز…';$('reciteTokens').replaceChildren();
- try{
-  const model=await getQuranLabModel();$('reciteResult').textContent='الميكروفون جاهز. ابدأ القراءة بصوت واضح…';
-  const session=await model.listen({endOnSilenceMs:1800});
-  for await(const chunk of session.chunks){
-   const d=chunk.decoded||{};$('reciteResult').textContent=d.text||'النموذج يستمع…';
-   if(Array.isArray(d.tokens)){
-    const nodes=d.tokens.slice(-32).map(t=>{const e=document.createElement('span');e.className='token';const conf=Number(t.confidence);e.textContent=(t.name||('صوت '+t.id))+(Number.isFinite(conf)?' · '+Math.round(conf*100)+'٪':'');return e});$('reciteTokens').replaceChildren(...nodes)
-   }
-   if(d.isFinal)$('reciteResult').textContent='انتهت جلسة الاستماع. الأصوات التي التقطها النموذج:\n'+(d.text||'لم يتم التعرف على أصوات واضحة.');
-  }
- }catch(e){$('reciteResult').textContent='لم تكتمل جلسة التلاوة: '+(e.message||'خطأ غير معروف')+'\nتأكد من صلاحية المفتاح وإذن الميكروفون.'}
- finally{btn.disabled=false;btn.textContent='🎙️ ابدأ التلاوة'}
-}
-\nfunction stats(){const n=done.size,daily=Math.ceil(604/plan),pct=n/604*100;$('daily').textContent=ar(daily);$('finished').textContent=ar(n);$('left').textContent=ar(604-n);$('progress').style.width=pct+'%';$('summary').textContent='أنجزت '+ar(n)+' من ٦٠٤ صفحة ('+Math.floor(pct)+'٪)';const t=new Date().toISOString().slice(0,10),v=JSON.parse(localStorage.getItem(KEY+'-today')||'{}');$('today').textContent='إنجاز اليوم: '+ar(v.date===t?v.count||0:0)+' من '+ar(daily)+' صفحة';document.querySelectorAll('.plan').forEach(b=>b.classList.toggle('active',+b.dataset.days===plan));const levels=[[1,'بداية مباركة','🌱'],[30,'رفيق القرآن','📖'],[151,'نور القلب','✨'],[302,'نصف الطريق','🌙'],[453,'همة مباركة','🏅'],[604,'خاتم القرآن','👑']];$('badges').replaceChildren();levels.forEach(x=>{const b=document.createElement('span');b.className='badge'+(n>=x[0]?' earned':'');b.textContent=x[2]+' '+x[1]+' · '+ar(x[0])+' صفحة';$('badges').append(b)})}
+function stats(){const n=done.size,daily=Math.ceil(604/plan),pct=n/604*100;$('daily').textContent=ar(daily);$('finished').textContent=ar(n);$('left').textContent=ar(604-n);$('progress').style.width=pct+'%';$('summary').textContent='أنجزت '+ar(n)+' من ٦٠٤ صفحة ('+Math.floor(pct)+'٪)';const t=new Date().toISOString().slice(0,10),v=JSON.parse(localStorage.getItem(KEY+'-today')||'{}');$('today').textContent='إنجاز اليوم: '+ar(v.date===t?v.count||0:0)+' من '+ar(daily)+' صفحة';document.querySelectorAll('.plan').forEach(b=>b.classList.toggle('active',+b.dataset.days===plan));const levels=[[1,'بداية مباركة','🌱'],[30,'رفيق القرآن','📖'],[151,'نور القلب','✨'],[302,'نصف الطريق','🌙'],[453,'همة مباركة','🏅'],[604,'خاتم القرآن','👑']];$('badges').replaceChildren();levels.forEach(x=>{const b=document.createElement('span');b.className='badge'+(n>=x[0]?' earned':'');b.textContent=x[2]+' '+x[1]+' · '+ar(x[0])+' صفحة';$('badges').append(b)})}
 async function load(n,flip){if(busy)return;const old=page;page=Math.max(1,Math.min(604,n));busy=true;$('prev').disabled=page===1;$('next').disabled=page===604;$('page').value=page;$('text').textContent='جاري تحميل الصفحة…';if(flip)$('book').classList.add('flip');try{const d=await data(API+'/page/'+page+'/quran-uthmani'),a=d.ayahs||[];if(!a.length)throw Error('الصفحة غير متاحة');$('surahName').textContent=a[0].surah.name;$('pageSurah').textContent=a[0].surah.name;currentSurah=a[0].surah.number;if($('audioSurah'))$('audioSurah').value=String(currentSurah);$('juz').textContent='الجزء '+ar(a[0].juz);$('pageNo').textContent=ar(page);const f=document.createDocumentFragment();a.forEach(x=>{const s=document.createElement('span');s.textContent=x.text+' ';const no=document.createElement('span');no.className='ayahno';no.textContent=ar(x.numberInSurah);s.append(no);f.append(s,document.createTextNode(' '))});$('text').replaceChildren(f);$('surah').value=a[0].surah.number;$('ribbon').classList.toggle('saved',mark===page);save();msg('صفحة '+ar(page)+' · '+a[0].surah.name)}catch(e){$('text').textContent='تعذر تحميل الصفحة. حاول مرة أخرى عند اتصال الإنترنت.';msg(e.message)}finally{busy=false;$('book').classList.remove('flip')}}
-async function init(){for(let i=1;i<=604;i++){const o=document.createElement('option');o.value=i;o.textContent='صفحة '+ar(i);$('page').append(o)}try{const ss=await data(API+'/surah');$('audioSurah').replaceChildren();ss.forEach(s=>{const o=document.createElement('option');o.value=s.number;o.textContent=ar(s.number)+'. '+s.name;$('surah').append(o);const ao=document.createElement('option');ao.value=s.number;ao.textContent=ar(s.number)+'. '+s.name;$('audioSurah').append(ao)});$('surah').addEventListener('change',async()=>{try{const s=await data(API+'/surah/'+$('surah').value);load(s.ayahs[0].page,true)}catch(e){msg('تعذر الانتقال للسورة')}})}catch(e){msg('تعذر تحميل فهرس السور، استخدم رقم الصفحة')}$('prev').onclick=()=>load(page-1,true);$('next').onclick=()=>load(page+1,true);$('page').onchange=()=>load(+$('page').value,true);$('ribbon').onclick=()=>{mark=page;save();$('ribbon').classList.add('saved');msg('تم حفظ الصفحة '+ar(page)+' كعلامة رجوع حمراء')};$('save').onclick=()=>$('ribbon').click();$('resume').onclick=()=>load(mark,true);document.querySelectorAll('.plan').forEach(b=>b.onclick=()=>{plan=+b.dataset.days;save();stats()});$('complete').onclick=()=>{if(done.has(page)){msg('الصفحة محسوبة بالفعل.');return}done.add(page);const t=new Date().toISOString().slice(0,10),v=JSON.parse(localStorage.getItem(KEY+'-today')||'{}');localStorage.setItem(KEY+'-today',JSON.stringify({date:t,count:(v.date===t?v.count||0:0)+1}));save();stats();msg('ما شاء الله! تم احتساب الصفحة والوسام المستحق.')};stats();load(page,false);initAudio();$('saveQuranLabKey').onclick=()=>{const k=$('quranLabKey').value.trim();if(!k){$('reciteResult').textContent='الصق مفتاح الويب أولًا.';return}localStorage.setItem('midad-quranlab-web-key',k);$('reciteResult').textContent='تم حفظ المفتاح على هذا الجهاز.'};$('reciteStart').onclick=startRecitation}
+async function init(){for(let i=1;i<=604;i++){const o=document.createElement('option');o.value=i;o.textContent='صفحة '+ar(i);$('page').append(o)}try{const ss=await data(API+'/surah');$('audioSurah').replaceChildren();ss.forEach(s=>{const o=document.createElement('option');o.value=s.number;o.textContent=ar(s.number)+'. '+s.name;$('surah').append(o);const ao=document.createElement('option');ao.value=s.number;ao.textContent=ar(s.number)+'. '+s.name;$('audioSurah').append(ao)});$('surah').addEventListener('change',async()=>{try{const s=await data(API+'/surah/'+$('surah').value);load(s.ayahs[0].page,true)}catch(e){msg('تعذر الانتقال للسورة')}})}catch(e){msg('تعذر تحميل فهرس السور، استخدم رقم الصفحة')}$('prev').onclick=()=>load(page-1,true);$('next').onclick=()=>load(page+1,true);$('page').onchange=()=>load(+$('page').value,true);$('ribbon').onclick=()=>{mark=page;save();$('ribbon').classList.add('saved');msg('تم حفظ الصفحة '+ar(page)+' كعلامة رجوع حمراء')};$('save').onclick=()=>$('ribbon').click();$('resume').onclick=()=>load(mark,true);document.querySelectorAll('.plan').forEach(b=>b.onclick=()=>{plan=+b.dataset.days;save();stats()});$('complete').onclick=()=>{if(done.has(page)){msg('الصفحة محسوبة بالفعل.');return}done.add(page);const t=new Date().toISOString().slice(0,10),v=JSON.parse(localStorage.getItem(KEY+'-today')||'{}');localStorage.setItem(KEY+'-today',JSON.stringify({date:t,count:(v.date===t?v.count||0:0)+1}));save();stats();msg('ما شاء الله! تم احتساب الصفحة والوسام المستحق.')};stats();load(page,false);initAudio()}
 init();
 </script></body></html>
