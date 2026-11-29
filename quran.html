@@ -38,7 +38,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
   <label>السورة<select id="audioSurah"><option value="1">الفاتحة</option></select></label>
  </div>
  <div class="audio-actions"><button id="playSurah">▶ استمع للسورة</button><button id="pauseSurah" class="secondary">Ⅱ إيقاف مؤقت</button><button id="stopSurah" class="secondary">■ إيقاف</button></div>
- <audio id="audioPlayer" controls preload="none"></audio><p class="sub" id="audioStatus">اختر القارئ والسورة ثم اضغط استمع</p>
+ <audio id="audioPlayer" controls preload="none"></audio><p class="sub" id="audioStatus">اختر القارئ والسورة ثم اضغط استمع</p><p class="recite-note">النص والتلاوات عبر <a href="https://alquran.cloud/" target="_blank" rel="noopener">AlQuran Cloud</a>، والتلاوات تُبث للاستماع فقط وفق شروط المصدر.</p>
  <div class="recite">
   <h2>🎙️ مساعد التلاوة</h2><p class="sub">استمع إلى قراءتك وحلّل الأصوات التي التقطها النموذج</p>
   <label>مفتاح QuranLab للويب <input id="quranLabKey" type="password" autocomplete="off" placeholder="الصق مفتاح الويب الخاص بك هنا"></label>
@@ -62,7 +62,7 @@ const RECITER_BASE='https://cdn.islamic.network/quran/audio-surah/128/';
 let currentSurah=1,audioReady=false,quranLabClient=null,quranLabModel=null;
 function initAudio(){
  const sel=$('audioSurah');
- function play(){const edition=$('audioReciter').value,surah=+$('audioSurah').value;const url=RECITER_BASE+edition+'/'+surah+'.mp3';const a=$('audioPlayer');if(a.dataset.src!==url){a.src=url;a.dataset.src=url}a.play().then(()=>{$('audioStatus').textContent='يُتلى الآن: '+$('audioSurah').selectedOptions[0].text+' · '+$('audioReciter').selectedOptions[0].text}).catch(()=>{$('audioStatus').textContent='تعذر التشغيل؛ اضغط تشغيل من مشغل الصوت أو تحقق من الاتصال.'})}
+ function play(){const edition=$('audioReciter').value,surah=+$('audioSurah').value;const bitrate=({ 'ar.sudais':192,'ar.abdulbasit':192 })[edition]||128;const url='https://cdn.islamic.network/quran/audio-surah/'+bitrate+'/'+edition+'/'+surah+'.mp3';const a=$('audioPlayer');if(a.dataset.src!==url){a.src=url;a.dataset.src=url}a.play().then(()=>{$('audioStatus').textContent='يُتلى الآن: '+$('audioSurah').selectedOptions[0].text+' · '+$('audioReciter').selectedOptions[0].text}).catch(()=>{$('audioStatus').textContent='تعذر التشغيل؛ اضغط تشغيل من مشغل الصوت أو تحقق من الاتصال.'})}
  $('playSurah').onclick=play;
  $('pauseSurah').onclick=()=>{if(!$('audioPlayer').paused){$('audioPlayer').pause();$('audioStatus').textContent='تم إيقاف التلاوة مؤقتًا'}};
  $('stopSurah').onclick=()=>{$('audioPlayer').pause();$('audioPlayer').currentTime=0;$('audioStatus').textContent='تم إيقاف التلاوة'};
