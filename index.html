@@ -1214,7 +1214,7 @@ pmQuranControls.hidden=pmSoundType.value!=='quran';pmLoadQuranLists();
  const reciterCards=$('#listenReciterCards');
  if(!audio||!grid)return;
  const preferred=['مشاري العفاسي','ياسر الدوسري','ماهر المعيقلي','عبدالرحمن السديس','عبد الباسط عبدالصمد','محمود خليل الحصري','سعد الغامدي','محمد صديق المنشاوي'];
- const aliases=[['مشاري','العفاسي'],['ياسر الدوسري','ياسر','الدوسري'],['ماهر','المعيقلي'],['السديس'],['عبدالباسط','عبد الباسط'],['الحصري'],['سعد الغامدي','الغامدي'],['محمد صديق المنشاوي','محمد صديق المنشاوى','المنشاوي','المنشاوى']];
+ const aliases=[['مشاري','العفاسي'],['ياسر الدوسري','ياسر بن راشد الدوسري','ياسر الدوسرى'],['ماهر','المعيقلي'],['السديس'],['عبدالباسط','عبد الباسط'],['الحصري'],['سعد الغامدي','الغامدي'],['محمد صديق المنشاوي','محمد صديق المنشاوى','المنشاوي','المنشاوى']];
  let reciters=[],surahs=[],availableSurahs=[],current=0,activeReciter=null,activeMoshaf=null,dragging=false;
  const saved=load('quran-listener',{reciter:'',surah:1,volume:75});
  const say=t=>status.textContent=t;
@@ -1222,6 +1222,7 @@ pmQuranControls.hidden=pmSoundType.value!=='quran';pmLoadQuranLists();
  function matchReciter(name,terms){return terms.some(t=>name.includes(t))}
 
  const portraits=[
+  {terms:['ياسر الدوسري','ياسر بن راشد الدوسري','ياسر الدوسرى'],src:'https://upload.wikimedia.org/wikipedia/commons/c/c9/Yasser_Al-dosari.jpg'},
   {terms:['مشاري','العفاسي'],src:'https://upload.wikimedia.org/wikipedia/commons/2/24/%D0%9C%D0%B8%D1%88%D0%B0%D1%80%D0%B8_%D0%A0%D0%B0%D1%88%D0%B8%D0%B4.jpg'},
   {terms:['ماهر','المعيقلي'],src:'https://upload.wikimedia.org/wikipedia/commons/9/90/Maher_Al_Mueaqly.png'},
   {terms:['السديس'],src:'https://upload.wikimedia.org/wikipedia/commons/1/18/Abdul-Rahman_Al-Sudais_%28Cropped%2C_2011%29.jpg'},
