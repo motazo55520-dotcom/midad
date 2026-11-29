@@ -292,6 +292,15 @@ body:has(#pmStrictOverlay.active){overflow:hidden}
 .farm-seedling{transform-box:fill-box;transform-origin:50% 100%;animation:seedGrow 1.8s ease-in-out infinite alternate}
 @keyframes treeRise{from{opacity:0;transform:translateY(22px) scale(.35)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes seedGrow{from{transform:scale(.82) rotate(-3deg)}to{transform:scale(1.08) rotate(3deg)}}
 @media(max-width:560px){.midad-garden{padding:12px}.garden-heading h3{font-size:21px}.farm-scene svg{min-height:205px}.farm-progress{padding:24px 9px 9px}.farm-progress small{max-width:190px}.farm-progress-track{width:28%}}
+</style><style id="midad-mushaf-cta-style">
+.midad-mushaf-cta{display:flex;align-items:center;justify-content:center;gap:15px;width:100%;margin:18px auto 6px;padding:17px 20px;border-radius:18px;background:linear-gradient(125deg,#a33a2b,#702019);color:#fff6e6;text-decoration:none;box-shadow:0 6px 0 #572017,0 12px 22px #4b2b1e25;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;min-height:82px}
+.midad-mushaf-cta:hover{transform:translateY(-3px);filter:brightness(1.07);box-shadow:0 9px 0 #572017,0 15px 24px #4b2b1e30}
+.midad-mushaf-cta:active{transform:translateY(3px);box-shadow:0 2px 0 #572017}
+.midad-mushaf-icon{font-size:37px;filter:drop-shadow(0 2px 2px #35150f)}
+.midad-mushaf-cta strong{display:block;font:700 24px 'Aref Ruqaa',serif}
+.midad-mushaf-cta small{display:block;color:#f4ddbd;font-size:14px;margin-top:2px}
+.midad-mushaf-arrow{font-size:28px;margin-inline-start:auto}
+@media(max-width:600px){.midad-mushaf-cta{justify-content:flex-start;padding:14px}.midad-mushaf-cta strong{font-size:21px}}
 </style></head>
 <body>
 <noscript><p style="padding:20px;text-align:center">مِداد يحتاج تفعيل JavaScript في المتصفح ليعمل.</p></noscript>
@@ -382,7 +391,7 @@ body:has(#pmStrictOverlay.active){overflow:hidden}
 <div class="tabs"><button class="tab" id="qa" type="button">تكبير الخط +</button><button class="tab" id="qb" type="button">تصغير الخط −</button></div>
 <div class="qr" id="qr"></div>
 <div class="extra"><h3>ورد القرآن اليومي</h3><div class="row" style="flex-wrap:wrap"><span class="name">قرأت اليوم <b id="wn">٠</b> صفحة</span><select id="wgs" aria-label="هدف الورد"><option value="5">٥ صفحات</option><option value="10">١٠ صفحات</option><option value="20">٢٠ صفحة</option></select><button class="tab" id="w1" type="button">+١</button><button class="tab" id="w5" type="button">+٥</button><button class="tab" id="w0" type="button">−١</button></div><div class="bar"><i id="wbar"></i></div><p class="sub" id="wt"></p></div>
-<div class="row" style="justify-content:center;margin-top:14px"><a class="tab" href="/quran.html" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">📖 افتح مصحف مِداد الكامل وخطة الختمة</a></div>
+<a class="midad-mushaf-cta" href="/quran.html"><span class="midad-mushaf-icon" aria-hidden="true">📖</span><span><strong>افتح مصحف مِداد</strong><small>المصحف الكامل · استمع وتابع ختمتك</small></span><span class="midad-mushaf-arrow" aria-hidden="true">←</span></a>
 </div></section>
 <section class="card wide c2" aria-labelledby="listenQuranHeading"><div class="sheet plain">
 <h2 id="listenQuranHeading">🎧 استمع للقرآن الكريم</h2>
