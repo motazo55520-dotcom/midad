@@ -39,7 +39,7 @@ main,header,footer,section,article,nav,form,.wrap,.shell,.panel,.card{min-width:
 <body><main>
 <header><div><h1>حساب مِداد</h1><div class="muted">بياناتك معاك على أجهزتك</div></div><a class="back" href="/">العودة للرئيسية ←</a></header>
 <section class="panel" id="authPanel">
-<h2>تسجيل الدخول أو إنشاء حساب</h2><p class="muted">استخدام مِداد المجاني لا يحتاج حسابًا. الحساب مطلوب فقط عند الاشتراك المدفوع والمزامنة السحابية.</p>
+<h2>تسجيل الدخول أو إنشاء حساب</h2><p class="muted">استخدام مِداد الأساسي مجاني بدون حساب. الحساب مطلوب للمزامنة السحابية وحفظ بياناتك بين أجهزتك.</p>
 <div class="fields">
 <div class="field full"><label for="displayName">الاسم (اختياري عند إنشاء الحساب)</label><input id="displayName" maxlength="60" autocomplete="name" placeholder="اسمك"></div>
 <div class="field full"><label for="email">البريد الإلكتروني</label><input id="email" type="email" required autocomplete="email" placeholder="name@example.com"></div>
@@ -51,12 +51,12 @@ main,header,footer,section,article,nav,form,.wrap,.shell,.panel,.card{min-width:
 <section class="panel" id="accountPanel" hidden>
 <h2>حسابك</h2><p id="userEmail" class="muted"></p>
 <div class="stats" id="accountStats"></div>
-<div class="msg" id="planMsg" role="status"></div><p><a href="subscriptions.html">عرض باقات مِداد والاشتراك ←</a></p>
+<div class="msg" id="planMsg" role="status"></div><p><a href="support.html">دعم مِداد والمساهمة في استمرار الموقع ←</a></p>
 <div id="syncTools" hidden>
 <h3 style="margin-top:16px">نسخ بيانات مِداد سحابيًا</h3><p><a class="btn" href="files.html">إدارة ملفاتي السحابية ←</a></p> <a class="btn primary" href="study.html">أدوات المذاكرة المتقدمة ←</a>
 <p class="muted">أول مرة على جهاز جديد؟ اختار رفع بيانات الجهاز أو استعادة النسخة السحابية. الرفع يستبدل النسخة السحابية الحالية، والاستعادة تستبدل البيانات المحلية على هذا الجهاز.</p>
 <div class="actions"><button class="btn primary" id="push">رفع بيانات هذا الجهاز</button><button class="btn" id="pull">استعادة من السحابة</button></div>
-<div class="msg" id="syncMsg" role="status" aria-live="polite">المزامنة متاحة لمشتركي Plus وPro النشطين.</div>
+<div class="msg" id="syncMsg" role="status" aria-live="polite">المزامنة السحابية متاحة للحسابات التي لديها اشتراك مزامنة نشط.</div>
 <h3 style="margin-top:20px">الأجهزة المرتبطة</h3><div id="devices"></div>
 </div>
 <div class="actions"><button class="btn" id="logout">تسجيل الخروج</button></div>
