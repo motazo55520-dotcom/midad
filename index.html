@@ -1222,7 +1222,7 @@ pmQuranControls.hidden=pmSoundType.value!=='quran';pmLoadQuranLists();
  function matchReciter(name,terms){return terms.some(t=>name.includes(t))}
 
  const portraits=[
-  {terms:['ياسر الدوسري','ياسر بن راشد الدوسري','ياسر الدوسرى'],src:'https://upload.wikimedia.org/wikipedia/commons/c/c9/Yasser_Al-dosari.jpg'},
+  {terms:['ياسر الدوسري','ياسر بن راشد الدوسري','ياسر الدوسرى'],src:'https://upload.wikimedia.org/wikipedia/commons/c/c9/Yasser_Al-dosari.jpg',position:'78% 24%'},
   {terms:['مشاري','العفاسي'],src:'https://upload.wikimedia.org/wikipedia/commons/2/24/%D0%9C%D0%B8%D1%88%D0%B0%D1%80%D0%B8_%D0%A0%D0%B0%D1%88%D0%B8%D0%B4.jpg'},
   {terms:['ماهر','المعيقلي'],src:'https://upload.wikimedia.org/wikipedia/commons/9/90/Maher_Al_Mueaqly.png'},
   {terms:['السديس'],src:'https://upload.wikimedia.org/wikipedia/commons/1/18/Abdul-Rahman_Al-Sudais_%28Cropped%2C_2011%29.jpg'},
@@ -1237,7 +1237,7 @@ pmQuranControls.hidden=pmSoundType.value!=='quran';pmLoadQuranLists();
    const p=portraits.find(x=>x.terms.some(t=>(r.name||'').includes(t)));
    const b=document.createElement('button');b.type='button';b.className='listen-reciter-card'+(String(r.id)===reciterSelect.value?' active':'');b.setAttribute('aria-pressed',String(String(r.id)===reciterSelect.value));
    const av=document.createElement('span');av.className='listen-reciter-avatar';
-   if(p){const im=document.createElement('img');im.src=p.src;im.alt='';im.loading='lazy';im.referrerPolicy='no-referrer';im.onerror=()=>{im.remove();av.textContent='۞'};av.appendChild(im)}else av.textContent='۞';
+   if(p){const im=document.createElement('img');im.src=p.src;im.alt='';im.loading='lazy';im.referrerPolicy='no-referrer';if(p.position)im.style.objectPosition=p.position;im.onerror=()=>{im.remove();av.textContent='۞'};av.appendChild(im)}else av.textContent='۞';
    const nm=document.createElement('span');nm.textContent=r.name;b.append(av,nm);
    b.addEventListener('click',()=>{reciterSelect.value=String(r.id);chooseReciter();renderReciterCards()});reciterCards.appendChild(b);
   });
