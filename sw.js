@@ -1,5 +1,5 @@
-const V = 'midad-v61';
-const CORE = ['./', 'index.html', 'welcome.html', 'subscriptions.html', 'account.html', 'files.html', 'study.html', 'community.html', 'duels.html', 'quran.html', 'manifest.webmanifest', 'favicon.svg', 'icon-192.png'];
+const V = 'midad-v62';
+const CORE = ['./', 'index.html', 'welcome.html', 'account.html', 'support.html', 'files.html', 'study.html', 'community.html', 'duels.html', 'quran.html', 'manifest.webmanifest', 'favicon.svg', 'icon-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
