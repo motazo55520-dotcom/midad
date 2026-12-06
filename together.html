@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#171b35"><title>مجتمع الصحبة | مِداد</title>
+<meta name="theme-color" content="#171b35"><title>الصحبة | مِداد</title>
 <link rel="icon" href="/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -27,10 +27,10 @@ h1,h2,h3,p{margin-top:0}h1{font:700 clamp(32px,5vw,48px) 'Aref Ruqaa';margin-bot
 </head>
 <body>
 <div class="wrap">
-<header><div><h1>مجتمع الصحبة</h1><div class="muted">نلتزم مع بعض… ونذاكر مع بعض</div></div><nav class="nav"><a class="link" href="/">الرئيسية</a><a class="link" href="community.html">العب وتحدّى</a><a class="link" href="quran.html">المصحف</a><a class="link" href="account.html">حسابي</a></nav></header>
+<header><div><h1>الصحبة</h1><div class="muted">نلتزم مع بعض… ونذاكر مع بعض</div></div><nav class="nav"><a class="link" href="/">الرئيسية</a><a class="link" href="community.html">العب وتحدّى</a><a class="link" href="quran.html">المصحف</a><a class="link" href="account.html">حسابي</a></nav></header>
 <section class="hero"><h2>صحبة تشجّعك على الخير والإنجاز ✦</h2><p>تحديات أسبوعية للصلاة والقرآن والأذكار، وغرف مذاكرة جماعية بكود أو بطلب انضمام وموافقة صاحب الغرفة.</p></section>
 <div id="notice" class="msg">جارٍ الاتصال…</div>
-<section id="locked" class="panel hidden"><h2>سجّل الدخول للمتابعة</h2><p class="muted">مجتمع الصحبة متاح لأعضاء مِداد المسجلين.</p><a class="btn primary" href="account.html">افتح حسابك</a></section>
+<section id="locked" class="panel hidden"><h2>سجّل الدخول للمتابعة</h2><p class="muted">الصحبة متاح لأعضاء مِداد المسجلين.</p><a class="btn primary" href="account.html">افتح حسابك</a></section>
 <div id="app" class="hidden">
 <div class="tabs"><button class="tab active" data-tab="habits">🌙 تحدي الالتزام</button><button class="tab" data-tab="rooms">📚 ذاكر مع صحابك</button></div>
 <section id="habits" class="tabpage">
@@ -58,12 +58,12 @@ h1,h2,h3,p{margin-top:0}h1{font:700 clamp(32px,5vw,48px) 'Aref Ruqaa';margin-bot
 </section>
 </section>
 </div>
-<footer>مِداد · مجتمع الصحبة — شجّع غيرك من غير ضغط أو إحراج</footer>
+<footer>مِداد · الصحبة — شجّع غيرك من غير ضغط أو إحراج</footer>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0/dist/umd/supabase.min.js"></script>
 <script>
-const URL="https://dheazidcgmvjauchesey.supabase.co",KEY="sb_publishable_eI6CH_F8ThW5qFpkVMEGbA_GMDis66s";
-const C=URL+"/functions/v1/midad-community",S=URL+"/functions/v1/midad-social";
+const SUPABASE_URL="https://dheazidcgmvjauchesey.supabase.co",SUPABASE_KEY="sb_publishable_eI6CH_F8ThW5qFpkVMEGbA_GMDis66s";
+const C=SUPABASE_URL+"/functions/v1/midad-community",S=SUPABASE_URL+"/functions/v1/midad-social";
 const $=id=>document.getElementById(id);let sb=null,session=null,selectedChallenge=null,selectedDay=1,activeRoom=null,roomPoll=null,roomHeartbeat=null,timerTick=null;
 function notice(t,bad){$("notice").textContent=t;$("notice").className="msg"+(bad?" error":"")}
 function node(tag,text,cls){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
@@ -102,7 +102,7 @@ surahNames.forEach((n,i)=>$("quranSurah").append(new Option((i+1)+". "+n,String(
 function updateQuran(){const surah=Number($("quranSurah").value||1),reciter=$("quranReciter").value,url="https://cdn.islamic.network/quran/audio-surah/128/"+reciter+"/"+surah+".mp3";$("quranAudio").src=url;$("quranStatus").textContent="جاهز للتشغيل: "+surahNames[surah-1]}
 $("quranReciter").onchange=updateQuran;$("quranSurah").onchange=updateQuran;updateQuran();
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".tabpage").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.tab))});
-async function boot(){try{sb=window.supabase.createClient(URL,KEY);const result=await sb.auth.getSession();session=result.data.session;if(!session){$("locked").classList.remove("hidden");notice("سجّل الدخول من حسابك في مِداد للانضمام.",true);return} $("app").classList.remove("hidden");await Promise.all([loadChallenges(),loadRooms()]);notice("أهلًا بيك في مجتمع الصحبة.")}
+async function boot(){try{sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);const result=await sb.auth.getSession();session=result.data.session;if(!session){$("locked").classList.remove("hidden");notice("سجّل الدخول من حسابك في مِداد للانضمام.",true);return} $("app").classList.remove("hidden");await Promise.all([loadChallenges(),loadRooms()]);notice("أهلًا بيك في الصحبة.")}
 catch(e){notice(e.message||"تعذر تحميل المجتمع.",true)}}
 boot();
 </script>
