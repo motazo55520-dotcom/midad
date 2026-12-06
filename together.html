@@ -22,6 +22,42 @@ h1,h2,h3,p{margin-top:0}h1{font:700 clamp(32px,5vw,48px) 'Aref Ruqaa';margin-bot
 .rank{display:grid;grid-template-columns:34px 1fr auto;gap:9px;align-items:center;padding:8px;border-bottom:1px solid var(--line)}.rank:last-child{border:0}.ranknum{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#5d4cc1}
 .roomlayout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr);gap:12px}.chatbox{height:300px;overflow:auto;background:#0d142c;border:1px solid var(--line);border-radius:13px;padding:10px}.bubble{padding:8px 10px;margin:7px 0;max-width:90%;background:#28335d;border-radius:12px 12px 12px 3px;overflow-wrap:anywhere}.bubble.mine{margin-right:auto;background:#3b3269}.bubble small{display:block;color:#b8c3e1;font-size:12px}.timer{text-align:center;font:bold clamp(35px,7vw,54px) ui-monospace,monospace;color:var(--gold);padding:12px}
 .audio{display:grid;gap:8px}.audio audio{width:100%}.empty{text-align:center;color:var(--muted);padding:18px}.hidden{display:none!important}footer{text-align:center;color:#8d99bd;margin:25px;font-size:14px}
+
+/* هوية مستقلة لكل مساحة */
+body{transition:background .35s ease,color .35s ease}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.13;background-image:radial-gradient(circle at 25px 25px,transparent 11px,#ffffff22 12px,transparent 13px),radial-gradient(circle at 0 0,transparent 11px,#ffffff22 12px,transparent 13px);background-size:50px 50px}
+body.theme-worship{background:radial-gradient(circle at 12% 5%,#80602b55,transparent 28%),radial-gradient(circle at 88% 12%,#0b765c66,transparent 30%),linear-gradient(145deg,#071d1a,#102f2a 55%,#17251f)}
+body.theme-worship:before{opacity:.2;background-image:radial-gradient(circle at 25px 25px,transparent 12px,#e9ca7a44 13px,transparent 14px),radial-gradient(circle at 0 0,transparent 12px,#e9ca7a44 13px,transparent 14px)}
+body.theme-worship h1{background-image:linear-gradient(90deg,#fff2c8,#f0d17e,#a8e0bd)}
+body.theme-worship .hero{border-color:#d9bd704d;background:radial-gradient(circle at 85% 20%,#d6b65a2b,transparent 28%),linear-gradient(120deg,#183d32,#102a27)}
+body.theme-worship .panel{background:linear-gradient(145deg,#173a31f5,#102a25f5);border-color:#d8bf7040}
+body.theme-worship .tab.active{background:linear-gradient(110deg,#b18a3d66,#287c5d88);border-color:#e4ca7c;color:#fff4d5}
+body.theme-worship .btn.primary{background:linear-gradient(110deg,#9a7835,#287a59)}
+body.theme-worship .ranknum{background:#927438}
+body.theme-study{background:radial-gradient(circle at 10% 0,#e8c98a66,transparent 30%),radial-gradient(circle at 95% 12%,#8fc9d866,transparent 28%),linear-gradient(145deg,#f3ead7,#e7e1d2 58%,#dce8e6);color:#263348}
+body.theme-study:before{opacity:.14;background-image:linear-gradient(90deg,#49647a22 1px,transparent 1px),linear-gradient(#49647a22 1px,transparent 1px);background-size:28px 28px}
+body.theme-study header,body.theme-study .tabs{background:#fffaf0ef;border-color:#52677b30}
+body.theme-study .muted{color:#637286}
+body.theme-study h1{background-image:linear-gradient(90deg,#263c58,#3e7180,#9a6b38)}
+body.theme-study .hero{background:linear-gradient(120deg,#d9e8e8,#f4e5c8);border-color:#7898a855;box-shadow:0 18px 45px #5d6c7a22}
+body.theme-study .hero p{color:#40556b}
+body.theme-study .panel{background:linear-gradient(145deg,#fffdf7f5,#f2f5f1f5);border-color:#71869a55;box-shadow:0 12px 30px #5b6c7a18}
+body.theme-study .field{background:#fff;color:#263348;border-color:#9aabb9}
+body.theme-study .field::placeholder{color:#8190a0}
+body.theme-study .check{color:#40556b}
+body.theme-study .card{background:linear-gradient(125deg,#eaf1f1,#fffaf0);border-color:#8ba0ad77}
+body.theme-study .tab.active{background:linear-gradient(110deg,#c6dce8,#dce8d9);border-color:#64859a;color:#263b50}
+body.theme-study .link,body.theme-study .btn{background:#e5edf0;color:#263b50;border-color:#9aabb9}
+body.theme-study .btn.primary{background:linear-gradient(110deg,#426d91,#598b91);color:white}
+body.theme-study .btn.good{background:linear-gradient(110deg,#a8d7c7,#78b8a9);color:#173b38}
+body.theme-study .chatbox{background:#edf2f4;border-color:#a6b8c3}
+body.theme-study .bubble{background:#dce8ef;color:#263b50}
+body.theme-study .bubble.mine{background:#d9e8d9}
+body.theme-study .code{background:#e8eef1;color:#263b50;border-color:#a6b8c3}
+body.theme-study .habit{background:#f5f7f3;border-color:#c2d0d0}
+body.theme-study .day{background:#f0f3f2;color:#536779;border-color:#b5c3c8}
+body.theme-study .day.active{background:#426d91;color:white}
+
 @media(max-width:700px){.grid,.roomlayout{grid-template-columns:1fr}.wrap{width:96%;margin-top:10px}.panel{padding:14px}.hero{padding:18px}.tabs{top:4px}.habitgrid{grid-template-columns:1fr}.nav{width:100%}.nav a{flex:1;text-align:center}}
 </style>
 </head>
@@ -32,7 +68,7 @@ h1,h2,h3,p{margin-top:0}h1{font:700 clamp(32px,5vw,48px) 'Aref Ruqaa';margin-bot
 <div id="notice" class="msg">جارٍ الاتصال…</div>
 <section id="locked" class="panel hidden"><h2>سجّل الدخول للمتابعة</h2><p class="muted">الصحبة متاح لأعضاء مِداد المسجلين.</p><a class="btn primary" href="account.html">افتح حسابك</a></section>
 <div id="app" class="hidden">
-<div class="tabs"><button class="tab active" data-tab="habits">🌙 تحدي الالتزام</button><button class="tab" data-tab="rooms">📚 ذاكر مع صحابك</button></div>
+<div class="tabs"><button class="tab active" data-tab="habits">☾ تحدي العبادة</button><button class="tab" data-tab="rooms">📚 غرف المذاكرة</button></div>
 <section id="habits" class="tabpage">
 <div class="grid">
 <section class="panel"><h2>ابدأ تحدي جديد</h2><p class="muted">اختار 7 أيام، وادعُ أصحابك بالكود أو انشره كغرفة عامة بطلب موافقة.</p>
@@ -67,7 +103,7 @@ const C=SUPABASE_URL+"/functions/v1/midad-community",S=SUPABASE_URL+"/functions/
 const $=id=>document.getElementById(id);let sb=null,session=null,selectedChallenge=null,selectedDay=1,activeRoom=null,roomPoll=null,roomHeartbeat=null,timerTick=null;
 function notice(t,bad){$("notice").textContent=t;$("notice").className="msg"+(bad?" error":"")}
 function node(tag,text,cls){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
-async function api(endpoint,action,extra){if(!session?.access_token)throw Error("سجّل الدخول أولًا.");const res=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+session.access_token},body:JSON.stringify(Object.assign({action:action},extra||{}))});const data=await res.json().catch(()=>({}));if(!res.ok)throw Error(data.error||"تعذر تنفيذ الطلب.");return data}
+async function api(endpoint,action,extra){if(!session?.access_token)throw Error("سجّل الدخول أولًا.");const res=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+session.access_token},body:JSON.stringify(Object.assign({action:action},extra||{}))});const data=await res.json().catch(()=>({}));if(!res.ok)throw Error(data.error||"تعذر تنفيذ الطلب.");return data}
 function errorText(el,e){el.textContent=e.message||"حدث خطأ غير متوقع."}
 function dateText(v){return new Date(v).toLocaleDateString("ar-EG",{day:"numeric",month:"short"})}
 function renderChallengeCard(ch,publicMode){const card=node("article",undefined,"card"),top=node("div",undefined,"cardtop"),info=node("div");info.append(node("h3",ch.title));info.append(node("p",ch.description||"تحدي جماعي في مِداد","muted"));info.append(node("p","من "+dateText(ch.starts_at)+" إلى "+dateText(ch.ends_at)+" · "+ch.duration_days+" أيام","muted"));top.append(info);if(ch.invite_code&&!publicMode){const code=node("span",ch.invite_code,"code");code.title="اضغط لنسخ الكود";code.addEventListener("click",()=>navigator.clipboard?.writeText(ch.invite_code));top.append(code)}card.append(top);
@@ -101,7 +137,8 @@ const surahNames=["الفاتحة","البقرة","آل عمران","النسا�
 surahNames.forEach((n,i)=>$("quranSurah").append(new Option((i+1)+". "+n,String(i+1))));
 function updateQuran(){const surah=Number($("quranSurah").value||1),reciter=$("quranReciter").value,url="https://cdn.islamic.network/quran/audio-surah/128/"+reciter+"/"+surah+".mp3";$("quranAudio").src=url;$("quranStatus").textContent="جاهز للتشغيل: "+surahNames[surah-1]}
 $("quranReciter").onchange=updateQuran;$("quranSurah").onchange=updateQuran;updateQuran();
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".tabpage").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.tab))});
+function setSpaceTheme(tab){document.body.classList.toggle("theme-worship",tab==="habits");document.body.classList.toggle("theme-study",tab==="rooms");const heroTitle=document.querySelector(".hero h2"),heroText=document.querySelector(".hero p");if(tab==="habits"){heroTitle.textContent="☾ تحدي العبادة · صحبة على الطاعة";heroText.textContent="نتعاون على الصلاة والقرآن والأذكار، ونتابع إنجازاتنا اليومية بروح تشجيع ورحمة.";document.querySelector('meta[name="theme-color"]').content="#102f2a"}else{heroTitle.textContent="📚 غرف المذاكرة · ننجز سوا";heroText.textContent="ركّز مع أصحابك، شغّل مؤقت المذاكرة، وتابعوا التقدم في جو هادئ ومريح.";document.querySelector('meta[name="theme-color"]').content="#e7e1d2"}}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".tabpage").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.tab));setSpaceTheme(b.dataset.tab)});setSpaceTheme("habits");
 async function boot(){try{sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);const result=await sb.auth.getSession();session=result.data.session;if(!session){$("locked").classList.remove("hidden");notice("سجّل الدخول من حسابك في مِداد للانضمام.",true);return} $("app").classList.remove("hidden");await Promise.all([loadChallenges(),loadRooms()]);notice("أهلًا بيك في الصحبة.")}
 catch(e){notice(e.message||"تعذر تحميل المجتمع.",true)}}
 boot();
